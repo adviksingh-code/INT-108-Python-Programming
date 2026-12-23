@@ -74,11 +74,39 @@ button{font-family:inherit;font-weight:600;box-shadow:0 3px 0 #0007}button.pri{b
 .bar{height:8px;background:var(--bd);border-radius:6px;flex:1}.bar i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .6s}.sel2{background:var(--sf);color:inherit;border:1px solid var(--bd);border-radius:8px;padding:8px;font:inherit;flex:1}
 :root[data-theme="light"]{--bg:#f4f1ea;--sf:#fff;--tx:#1b2333;--mu:#5b6578;--ac:#2b8a3e;--ok:#2b8a3e;--ng:#c92a2a;--bd:#d9d4c7;--cd:#10151d;--cf:#e2e8f0;color-scheme:light}
 :root[data-theme="light"] .opt{background:var(--sf)}:root[data-theme="light"] nav button.on{background:#dcefe0}:root[data-theme="light"] button.pri{color:#fff}:root[data-theme="light"] body{background-image:none}
+
+#snow{position:fixed;inset:0;pointer-events:none;z-index:8}
+#lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:24px;z-index:9;pointer-events:none;animation:tw 1.4s ease-in-out infinite alternate;
+background:radial-gradient(circle at 12px 12px,#ff5252 0 5px,#0000 6px) 0 0/96px 24px repeat-x,radial-gradient(circle at 36px 12px,#ffd54f 0 5px,#0000 6px) 0 0/96px 24px repeat-x,radial-gradient(circle at 60px 12px,#4cd964 0 5px,#0000 6px) 0 0/96px 24px repeat-x,radial-gradient(circle at 84px 12px,#4fc3f7 0 5px,#0000 6px) 0 0/96px 24px repeat-x,linear-gradient(#0000 11px,#3a3a3a 11px 12px,#0000 12px)}
+@keyframes tw{from{opacity:1;filter:brightness(1.3)}to{opacity:.55;filter:brightness(.8)}}
+html[data-xmas="1"] :is(h1,h2,h3,nav button):not(.sheet *){font-family:"Mountains of Christmas","Kalam",cursive}
+html[data-xmas="1"] nav button{letter-spacing:0;font-size:17px}
+html[data-xmas="1"] h1{background:none;-webkit-text-fill-color:#ff6b6b;color:#ff6b6b;animation:none;text-shadow:0 0 10px #ff6b6b66}html[data-xmas="1"] h1::before{content:"🎅 "}
+html[data-xmas="1"] header h1::after{background:repeating-linear-gradient(45deg,#d63031 0 10px,#fff 10px 20px)}
+html[data-xmas="1"] header{padding-top:32px}html[data-xmas="1"] main.w{padding-top:34px}
+html[data-xmas="1"] button.pri{background:linear-gradient(#e03a3a,#b71c1c);border-color:#b71c1c;color:#fff}
+html[data-xmas="1"] nav button.on{border-color:#f5c542;color:#f5c542;background:#2a1a12}
+html[data-xmas="1"] .crt{background:#8c2f2f}html[data-xmas="1"] .scr{background:#0b2016}
+html[data-xmas="1"] .hdr{border-left-color:#e03a3a}html[data-xmas="1"] .hdr h2{color:#f5c542}
+.xban{background:linear-gradient(90deg,#8c1f1f,#1f6b3a);color:#fff;text-align:center;font-family:"Mountains of Christmas","Kalam",cursive;font-size:22px;border:2px solid #f5c542}
+@media(max-width:760px){html[data-xmas="1"] header{padding-top:30px}}
+
+#intro{position:fixed;inset:0;z-index:100;background:#050b1f;cursor:pointer;overflow:hidden}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro .ttl{position:absolute;left:0;right:0;top:30%;text-align:center;color:#fff;pointer-events:none}
+#intro .t1{font-family:"Mountains of Christmas","Kalam",cursive;font-size:clamp(48px,13vw,130px);line-height:1}
+#intro .t1 b{display:inline-block;background:linear-gradient(90deg,#ffd54f,#fff,#ff6b6b,#ffd54f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:pop2 .7s both,shim 3s linear infinite;filter:drop-shadow(0 0 16px #ffb30099)}
+@keyframes pop2{from{opacity:0;transform:translateY(40px) scale(.3) rotate(-14deg)}to{opacity:1;transform:none}}@keyframes shim{to{background-position:300% 50%}}
+#intro .t2{font:600 clamp(14px,3vw,22px) ui-monospace,monospace;letter-spacing:.42em;color:#bfe3ff;margin-top:8px;animation:up 1s both}
+#intro .t3{margin-top:14px;font-size:clamp(18px,3.6vw,28px);color:#fff;font-family:"Mountains of Christmas","Kalam",cursive;animation:up 1s both}
+#intro .ld{position:absolute;left:50%;bottom:6%;width:min(320px,70vw);transform:translateX(-50%);text-align:center;color:#cfe;font:12px ui-monospace,monospace}
+#intro .ld i{display:block;height:6px;border-radius:6px;background:#ffffff22;margin-top:6px;overflow:hidden}#intro .ld u{display:block;height:100%;width:0;background:linear-gradient(90deg,#e03a3a,#ffd54f,#4cd964);border-radius:6px}
+#sk{position:absolute;top:calc(env(safe-area-inset-top,0px) + 34px);right:14px;opacity:.85;z-index:2}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/brython@3.12.4/brython.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/brython@3.12.4/brython_stdlib.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mountains+of+Christmas:wght@700&display=swap">
 </head><body>
 <header><div class="w"><h1>🐍 INT108 Python Practice Hub</h1>
 <nav id="nav"></nav><div class="card" id="prog"></div><div class="card" id="tools"></div></div></header>
@@ -187,7 +215,7 @@ $("#nav").onclick=e=>{const t=e.target.dataset.t;if(t)go(t)};
 function go(t){tab=t;$("#app").onclick=$("#app").onchange=null;upd();[...document.querySelectorAll("nav button")].forEach(b=>b.classList.toggle("on",b.dataset.t==t));({fc:vFlash,sheet:vSheet,home:vHome,mcq:vMcq,exam:vExam,theory:vTheory,code:vCode,lib:vLib,syl:vSyl})[t]();scrollTo(0,0)}
 const qhtml=q=>{const i=q.q.indexOf("\n");return i<0?`<p><b>${esc(q.q)}</b></p>`:`<p><b>${esc(q.q.slice(0,i))}</b></p><pre>${esc(q.q.slice(i+1))}</pre>`};
 function vHome(){const S=[["U1","Basics","🌱"],["U2","Conditions & Loops","🔁"],["U3","Functions","🧩"],["U4","Data Structures","📦"],["U5","OOP","🏛️"],["U6","Files, Errors, Regex","📁"]];
-$("#app").innerHTML=`<div class="crt"><div class="scr"><span class="chip">INT108</span><span class="chip">2026-27</span><span class="chip">70 MARKS</span><h2>INT-108<br>PYTHON PREP<span class="cur">_</span></h2><p>${ALL.length} MCQs, timed exams, ${SJ.length} subjective answers and a live Python code lab.</p><pre>def score(right, wrong):\n    return right - wrong / 4\n\nprint(score(22, 3))  # 21.75</pre></div><div class="row ctl"><button class="pri" data-g="exam">Start 90m Exam →</button><button class="cream" data-g="mcq">Practice Bank</button><button data-g="theory">Subjective Q&amp;A</button><button data-g="lib">PDFs &amp; Notes</button></div></div>
+$("#app").innerHTML=`${xbn()}<div class="crt"><div class="scr"><span class="chip">INT108</span><span class="chip">2026-27</span><span class="chip">70 MARKS</span><h2>INT-108<br>PYTHON PREP<span class="cur">_</span></h2><p>${ALL.length} MCQs, timed exams, ${SJ.length} subjective answers and a live Python code lab.</p><pre>def score(right, wrong):\n    return right - wrong / 4\n\nprint(score(22, 3))  # 21.75</pre></div><div class="row ctl"><button class="pri" data-g="exam">Start 90m Exam →</button><button class="cream" data-g="mcq">Practice Bank</button><button data-g="theory">Subjective Q&amp;A</button><button data-g="lib">PDFs &amp; Notes</button></div></div>
 <div class="grid">${[["MCQs",ALL.length],["Subjective",SJ.length],["Wrong queue",ST.w.length],["Saved",ST.b.length]].map(s=>`<div class="card"><span class="mu">${s[0]}</span><br><b style="font-size:28px" data-n="${s[1]}">0</b></div>`).join("")}</div>
 ${dash()}<h3>Practice by unit</h3><div class="grid">${S.map(s=>`<button class="u card" data-u="${s[0]}"><span style="font-size:28px">${s[2]}</span><br><b>${s[0]}</b> ${s[1]}<br><span class="mu">${ALL.filter(q=>q.u==s[0]).length} MCQ</span></button>`).join("")}</div>`;
 document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*k);if(k<1)requestAnimationFrame(f)})(t0)});
@@ -206,9 +234,74 @@ function vFlash(){const D=fdeck(),t=td();ST.fb=ST.fb||{};ST.fd=ST.fd||{};FQ=D.ma
 const nxt=()=>{const i=FQ[0];if(i==null){$("#app").innerHTML=`<div class="hdr card"><small>CH 06 · REVIEW</small><h2>FLASHCARDS</h2><span class="mu">All caught up for today 🎉 (${D.length} cards). Come back tomorrow.</span></div>`;return}
 const c=D[i];$("#app").innerHTML=`<div class="hdr card"><small>CH 06 · REVIEW</small><h2>FLASHCARDS</h2><span class="chip">${FQ.length} due</span><span class="chip">${D.length} cards</span><span class="chip">Box ${ST.fb[i]||0}</span></div><div class="card" style="min-height:200px"><span class="tag">${c.u}</span>${qhtml({q:c.f})}<div id="fb" hidden><hr><pre>${esc(c.b)}</pre></div><div class="row" style="margin-top:10px"><button class="pri" id="fs">Show answer</button><span id="fr" class="row" hidden><button id="f0">Again</button><button id="f1">Good</button><button id="f2" class="cream">Easy</button></span></div></div><p class="mu">Spaced repetition: Again = today, Good and Easy push the card to later boxes (1, 2, 4, 8 days).</p>`;
 $("#app").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="fs"){$("#fb").hidden=false;$("#fr").hidden=false;b.hidden=true}else if(/^f[012]$/.test(b.id)){const k=+b.id[1],box=k==0?0:Math.min(4,(ST.fb[i]||0)+k);ST.fb[i]=box;ST.fd[i]=new Date(Date.now()+[0,1,2,4,8][box]*864e5).toISOString().slice(0,10);if(k==0)FQ.push(FQ.shift());else FQ.shift();sv();nxt()}}};nxt()}
-function tools(){const t=$("#tools");t.innerHTML=`<div class="row"><button id="th" title="Light or dark">🌓</button><button id="zm" title="Bigger text">A+</button><button id="zl" title="Smaller text">A−</button></div><div class="row" style="margin-top:6px"><button id="bk">⬇ Backup</button><button id="rs2">⬆ Restore</button></div><input type="file" id="rf" accept=".json" hidden><p class="mu" id="tm"></p>`;
-const ap=()=>{document.documentElement.dataset.theme=ST.th||"dark";$("main").style.zoom=ST.z||1};ap();
-t.onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="th"){ST.th=ST.th=="light"?"dark":"light";sv();ap()}else if(b.id=="zm"){ST.z=Math.min(1.5,(ST.z||1)+.1);sv();ap()}else if(b.id=="zl"){ST.z=Math.max(.8,(ST.z||1)-.1);sv();ap()}
+function intro(){if(document.documentElement.dataset.xmas!="1"||$("#intro"))return;
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,o=document.createElement("div");o.id="intro";
+o.innerHTML=`${rm?"":"<canvas></canvas>"}<div class="ttl"><div class="t1">${"INT-108".split("").map((c,i)=>`<b style="animation-delay:${2.3+i*.09}s,0s">${c}</b>`).join("")}</div><div class="t2" style="animation-delay:3.2s">PYTHON PREP</div><div class="t3" style="animation-delay:3.8s">Ho Ho Ho! Merry Christmas 🎄</div></div><div class="ld"><span id="lt">Wrapping your dashboard… 🎁</span><i><u id="lb"></u></i></div><button id="sk">Skip ▸</button>`;
+document.body.appendChild(o);let T=0,last=performance.now(),ended=false;const fin=()=>{if(!ended){ended=true;o.remove()}};
+if(rm){setTimeout(fin,1500);return}
+o.onclick=()=>{if(T<5.7)T=5.7};setTimeout(fin,9000);addEventListener("error",fin,{once:true});
+const c=o.querySelector("canvas"),x=c.getContext("2d"),DPR=Math.min(2,devicePixelRatio||1),R=Math.random;let W,H,sc;
+const rs=()=>{W=innerWidth;H=innerHeight;sc=Math.max(.5,Math.min(1.2,W/1000));c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)};rs();addEventListener("resize",rs);
+const S=Array.from({length:140},()=>({x:R(),y:R()*.6,r:R()*1.4+.4,p:R()*6})),F=Array.from({length:170},()=>({x:R()*W,y:R()*H,r:R()*2.6+.6,s:R()*40+25,d:R()*6})),P=[],
+SH=[{t:.8,x:.15,y:.08},{t:2.2,x:.55,y:.04},{t:3.9,x:.8,y:.15}],BM=[3.5,3.9,4.4,4.9,5.2].map((t,i)=>({t,x:[.25,.78,.5,.15,.85][i],y:[.25,.3,.2,.35,.22][i]})),
+HS=[.12,.3,.52,.72,.88].map((p,i)=>({p,w:46+i%3*14,h:36+i%2*14,c:["#8b2e2e","#2f5d8a","#7a4a8a","#2e7d5b","#a0522d"][i]})),TR=[.05,.2,.38,.62,.8,.95,.33,.68];
+let G=null,gd=false;
+const gm=px=>H*.78+Math.sin(px*.006+2)*18+Math.sin(px*.0162+2)*5.4,
+hill=(col,y0,a,f,p)=>{x.beginPath();x.moveTo(0,H);for(let i=0;i<=W;i+=8)x.lineTo(i,y0+Math.sin(i*f+p)*a+Math.sin(i*f*2.7+p)*a*.3);x.lineTo(W,H);x.closePath();x.fillStyle=col;x.fill()},
+boom=(px,py)=>{const h0=R()*360;for(let i=0;i<80;i++){const a=R()*6.283,s=60+R()*190;P.push({k:"b",x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,dl:.6+R()*.5,r:1.5+R()*2,c:`hsl(${(h0+R()*40)%360},100%,65%)`,g:90})}},
+conf=(px,py)=>{for(let i=0;i<70;i++)P.push({k:"c",x:px,y:py,vx:-150+R()*300,vy:-280+R()*200,l:1,dl:.45,g:420,c:`hsl(${R()*360},90%,60%)`})},
+deer=(px,ph,rud)=>{x.save();x.translate(px,Math.sin(T*10+ph)*3);
+for(const s of[-1,1]){const sw=Math.sin(T*10+ph+(s>0?0:2))*9;x.strokeStyle="#5d3a1a";x.lineWidth=4;x.beginPath();x.moveTo(s*12,-18);x.lineTo(s*12+sw,0);x.stroke()}
+x.fillStyle="#8d5524";x.beginPath();x.ellipse(0,-26,21,11,0,0,7);x.fill();x.beginPath();x.ellipse(21,-36,6,10,.5,0,7);x.fill();x.beginPath();x.arc(27,-45,7,0,7);x.fill();
+x.fillStyle="#fff";x.beginPath();x.arc(-21,-30,3,0,7);x.fill();x.strokeStyle="#d7b98e";x.lineWidth=2;x.beginPath();x.moveTo(25,-51);x.lineTo(20,-64);x.lineTo(13,-68);x.moveTo(20,-64);x.lineTo(21,-72);x.moveTo(29,-51);x.lineTo(33,-63);x.lineTo(40,-66);x.stroke();
+x.fillStyle="#111";x.beginPath();x.arc(28,-47,1.5,0,7);x.fill();
+if(rud){const gr=x.createRadialGradient(34,-43,1,34,-43,18);gr.addColorStop(0,`rgba(255,60,60,${.7+.3*Math.sin(T*8)})`);gr.addColorStop(1,"transparent");x.fillStyle=gr;x.fillRect(10,-70,50,50);x.fillStyle="#ff3b3b";x.beginPath();x.arc(34,-43,4.5,0,7);x.fill()}
+x.restore()},
+sxAt=u=>-.15*W+u*1.3*W,syAt=u=>H*.3+Math.sin(u*6.283)*H*.07-u*H*.05;
+const draw=dt=>{x.clearRect(0,0,W,H);let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#050b1f");g.addColorStop(.5,"#14205a");g.addColorStop(.8,"#3b2f78");g.addColorStop(1,"#6a3f86");x.fillStyle=g;x.fillRect(0,0,W,H);
+x.globalCompositeOperation="lighter";["#3dffb0","#4ac8ff","#b06cff"].forEach((cl,k)=>{const wv=i=>H*.2+k*34+Math.sin(i*.006+T*.6+k*2)*38;x.beginPath();for(let i=0;i<=W;i+=14)i?x.lineTo(i,wv(i)+Math.sin(i*.013+T*.9)*12):x.moveTo(i,wv(i));for(let i=W;i>=0;i-=14)x.lineTo(i,wv(i)+90);x.closePath();const gr=x.createLinearGradient(0,H*.1,0,H*.5);gr.addColorStop(0,cl);gr.addColorStop(1,"transparent");x.globalAlpha=Math.min(1,T/1.5)*.2;x.fillStyle=gr;x.fill()});x.globalAlpha=1;
+S.forEach(s=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(T*1.4+s.p));x.fillStyle="#fff";x.fillRect(s.x*W,s.y*H,s.r,s.r)});x.globalAlpha=1;
+g=x.createRadialGradient(W*.82,H*.16,10,W*.82,H*.16,130);g.addColorStop(0,"rgba(255,246,216,.5)");g.addColorStop(1,"transparent");x.fillStyle=g;x.fillRect(W*.82-140,H*.16-140,280,280);x.globalCompositeOperation="source-over";
+x.fillStyle="#fff6d8";x.beginPath();x.arc(W*.82,H*.16,30*sc,0,7);x.fill();
+SH.forEach(s=>{const u=(T-s.t)/.9;if(u>0&&u<1){const px=s.x*W+u*W*.28,py=s.y*H+u*H*.16,l=x.createLinearGradient(px,py,px-110,py-60);l.addColorStop(0,`rgba(255,255,255,${1-u})`);l.addColorStop(1,"transparent");x.strokeStyle=l;x.lineWidth=2;x.beginPath();x.moveTo(px,py);x.lineTo(px-110,py-60);x.stroke()}});
+hill("#0e1a3d",H*.7,24,.004,1);hill("#16305a",H*.78,18,.006,2);
+TR.forEach(t=>{const px=t*W,gb=gm(px)+4;for(let k=0;k<3;k++){const w=(34-k*8)*sc,yb=gb-k*18*sc;x.fillStyle="#0f3d2e";x.beginPath();x.moveTo(px-w,yb);x.lineTo(px,yb-30*sc);x.lineTo(px+w,yb);x.fill();x.fillStyle="#eaf4ff";x.beginPath();x.moveTo(px-w*.35,yb-19*sc);x.lineTo(px,yb-30*sc);x.lineTo(px+w*.35,yb-19*sc);x.fill()}});
+HS.forEach((s,i)=>{const hx=s.p*W,gg=gm(hx),w=s.w*sc,hh=s.h*sc;x.fillStyle=s.c;x.fillRect(hx-w/2,gg-hh,w,hh);x.fillStyle="#eef6ff";x.beginPath();x.moveTo(hx-w/2-6*sc,gg-hh);x.lineTo(hx,gg-hh-w*.45);x.lineTo(hx+w/2+6*sc,gg-hh);x.fill();x.fillStyle="#5a3b3b";x.fillRect(hx+w*.2,gg-hh-w*.42,7*sc,w*.3);
+x.fillStyle=`rgba(255,214,102,${.75+.25*Math.sin(T*8+i*2)})`;x.shadowColor="#ffd666";x.shadowBlur=14;x.fillRect(hx-w*.3,gg-hh*.7,w*.22,hh*.3);x.fillRect(hx+w*.08,gg-hh*.7,w*.22,hh*.3);x.shadowBlur=0;if(R()<dt*3)P.push({k:"m",x:hx+w*.2+3,y:gg-hh-w*.42,vx:8,vy:-20,l:1,dl:.35,r:3})});
+hill("#dbe7f5",H*.9,14,.005,.5);
+const u=Math.min(1,Math.max(0,(T-.5)/4.2));
+if(u>0&&u<1){const sx=sxAt(u),sy=syAt(u),ang=Math.atan2(Math.cos(u*6.283)*6.283*H*.07-H*.05,1.3*W)*.7;
+for(let i=0;i<4;i++)P.push({k:"s",x:sx-70*sc*Math.cos(ang),y:sy+R()*20*sc-40*sc,vx:-30+R()*20,vy:R()*30-10,l:1,dl:.9,r:1+R()*2.5,c:`hsl(${[45,330,190][i%3]},100%,70%)`,g:12});
+x.save();x.translate(sx,sy);x.rotate(ang);x.scale(sc,sc);
+x.strokeStyle="#b08d57";x.lineWidth=1.5;x.beginPath();x.moveTo(70,-30);x.lineTo(110,-26);x.lineTo(190,-26);x.lineTo(270,-26);x.stroke();
+x.fillStyle="#c62828";x.strokeStyle="#ffd54f";x.lineWidth=3;x.beginPath();x.moveTo(-46,-36);x.lineTo(40,-36);x.quadraticCurveTo(62,-36,66,-58);x.lineTo(72,-58);x.quadraticCurveTo(74,-4,30,-4);x.lineTo(-40,-4);x.quadraticCurveTo(-58,-4,-46,-36);x.fill();x.stroke();
+x.beginPath();x.moveTo(-55,8);x.lineTo(60,8);x.quadraticCurveTo(86,8,78,-16);x.stroke();x.beginPath();x.moveTo(-30,-4);x.lineTo(-30,8);x.moveTo(30,-4);x.lineTo(30,8);x.stroke();
+x.fillStyle="#8d6e63";x.beginPath();x.arc(-36,-42,15,0,7);x.fill();x.fillStyle="#ffd54f";x.fillRect(-42,-56,8,8);x.fillStyle="#4cd964";x.fillRect(-30,-54,8,8);
+x.fillStyle="#d32f2f";x.beginPath();x.arc(-6,-46,14,0,7);x.fill();x.fillStyle="#ffcba4";x.beginPath();x.arc(-6,-66,9,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(-6,-60,8,0,7);x.fill();
+x.fillStyle="#d32f2f";x.beginPath();x.moveTo(-16,-70);x.quadraticCurveTo(-6,-94,8,-84);x.lineTo(2,-70);x.fill();x.fillStyle="#fff";x.fillRect(-16,-73,20,5);x.beginPath();x.arc(8,-84,4.5,0,7);x.fill();
+deer(120,0,false);deer(200,1.5,false);deer(280,3,true);x.restore()}
+if(!G&&!gd&&T>=2.2){const x0=sxAt(u),y0=syAt(u),tx=.52*W,ty=gm(tx)-HS[2].h*sc-HS[2].w*sc*.45;G={x:x0,y:y0,x0,y0,t:0,tf:.9,tx,ty,g:2*(ty-y0)/.81}}
+if(G){G.t+=dt;G.x=G.x0+(G.tx-G.x0)*G.t/G.tf;G.y=G.y0+.5*G.g*G.t*G.t;x.save();x.translate(G.x,G.y);x.rotate(G.t*3);x.fillStyle="#e03a3a";x.fillRect(-9,-9,18,18);x.fillStyle="#ffd54f";x.fillRect(-2,-9,4,18);x.fillRect(-9,-2,18,4);x.restore();if(G.t>=G.tf){boom(G.tx,G.ty);conf(G.tx,G.ty);G=null;gd=true}}
+BM.forEach(b=>{if(!b.d&&T>=b.t){b.d=1;boom(b.x*W,b.y*H)}});
+for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=(p.dl||.8)*dt;if(p.l<=0){P.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g||0)*dt;
+if(p.k=="m"){x.globalAlpha=p.l*.35;x.fillStyle="#cfd8e8";x.beginPath();x.arc(p.x,p.y,p.r+(1-p.l)*8,0,7);x.fill()}
+else if(p.k=="c"){x.globalAlpha=Math.min(1,p.l*2);x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.l*9);x.fillRect(-3,-2,6,4);x.restore()}
+else{x.globalCompositeOperation="lighter";x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();x.globalCompositeOperation="source-over"}}x.globalAlpha=1;
+x.fillStyle="rgba(255,255,255,.85)";F.forEach(f=>{f.y+=f.s*dt;f.d+=dt;f.x+=Math.sin(f.d)*12*dt+10*dt;if(f.y>H){f.y=-5;f.x=R()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()})};
+const lt=$("#lt"),lb=$("#lb");
+const fr=n=>{if(ended)return;const dt=Math.min(.05,(n-last)/1000);last=n;T+=dt;draw(dt);lb.style.width=Math.min(100,T/5.6*100)+"%";const m=T<1.8?"Wrapping your dashboard… 🎁":T<3.8?"Decorating the tree… 🎄":"Almost there… ⭐";if(lt.textContent!=m)lt.textContent=m;
+if(T>5.7){const r=(T-5.7)/.9*Math.hypot(W,H)/2,mk=`radial-gradient(circle at 50% 50%,transparent ${r}px,#000 ${r+4}px)`;o.style.webkitMaskImage=o.style.maskImage=mk}
+if(T>6.6)return fin();requestAnimationFrame(fr)};requestAnimationFrame(fr)}
+function xbn(){if(document.documentElement.dataset.xmas!="1")return"";const n=new Date(),y=n.getFullYear(),d=Math.ceil((new Date(y,11,25)-new Date(y,n.getMonth(),n.getDate()))/864e5),t=d==0?"🎅 Merry Christmas! Wishing you great marks too 🎁":d>0?"🎁 "+d+" day"+(d==1?"":"s")+" to Christmas · keep revising, then celebrate! 🎄":"🎄 Season's greetings and best wishes for the New Year!";return `<div class="card xban">${t}</div>`}
+function xms(){const on=ST.xm??(new Date().getMonth()==11);document.documentElement.dataset.xmas=on?"1":"0";let L=$("#lights");if(on&&!L){L=document.createElement("div");L.id="lights";document.body.appendChild(L)}else if(!on&&L)L.remove();snow(on)}
+let SNW=null;
+function snow(on){if(!on){if(SNW){cancelAnimationFrame(SNW.id);SNW.c.remove();SNW=null}return}
+if(SNW||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=document.createElement("canvas");c.id="snow";document.body.appendChild(c);const x=c.getContext("2d");let W,H;const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener("resize",rs);
+const F=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6}));SNW={c};
+const f=()=>{x.clearRect(0,0,W,H);x.fillStyle=document.documentElement.dataset.theme=="light"?"rgba(110,140,200,.8)":"rgba(255,255,255,.85)";F.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.5;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});SNW.id=requestAnimationFrame(f)};f()}
+function tools(){const t=$("#tools");t.innerHTML=`<div class="row"><button id="xm" title="Christmas theme">🎄</button><button id="in" title="Replay Santa intro">🎅</button><button id="th" title="Light or dark">🌓</button><button id="zm" title="Bigger text">A+</button><button id="zl" title="Smaller text">A−</button></div><div class="row" style="margin-top:6px"><button id="bk">⬇ Backup</button><button id="rs2">⬆ Restore</button></div><input type="file" id="rf" accept=".json" hidden><p class="mu" id="tm"></p>`;
+const ap=()=>{document.documentElement.dataset.theme=ST.th||"dark";$("main").style.zoom=ST.z||1;xms()};ap();
+t.onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="in")intro();else if(b.id=="xm"){ST.xm=!(ST.xm??(new Date().getMonth()==11));sv();ap()}else if(b.id=="th"){ST.th=ST.th=="light"?"dark":"light";sv();ap()}else if(b.id=="zm"){ST.z=Math.min(1.5,(ST.z||1)+.1);sv();ap()}else if(b.id=="zl"){ST.z=Math.max(.8,(ST.z||1)-.1);sv();ap()}
 else if(b.id=="bk"){const data=JSON.stringify(ST);let ok=false;try{const dl=await claude.use("downloads");if(dl){await dl.save({filename:"int108-progress.json",data});ok=true}}catch(x){}
 if(!ok){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="int108-progress.json";document.body.appendChild(a);a.click();a.remove()}$("#tm").textContent="Backup requested."}else if(b.id=="rs2")$("#rf").click()};
 $("#rf").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(x=>{try{const o=JSON.parse(x);if(!o||typeof o!="object")throw 0;ST=o;ST.w=ST.w||[];ST.b=ST.b||[];sv();ap();$("#tm").textContent="Progress restored.";go(tab)}catch(z){$("#tm").textContent="That file is not a valid backup."}})}}
@@ -333,5 +426,5 @@ if(d!=null){const p=PDFS[d];try{const dl=await claude.use("downloads");if(!dl)th
 function vSyl(){const S=[["U1","Environment, variables, expressions, statements, strings ops, comments"],["U2","Modulus, random, Boolean/logical, conditionals, nested, while/for, nested loops, encapsulation"],["U3","Functions, type conversion, math, parameters, recursion, lambda/map/filter"],["U4","Strings, lists, tuples, dicts, sets, aliasing and copying, sorting, comprehensions"],["U5","Classes, objects, inheritance, overriding, data hiding, overloading, polymorphism"],["U6","Files, pickling, exceptions, openpyxl, regular expressions"]];
 const n=u=>ALL.filter(q=>q.u==u).length,t=u=>SJ.filter(x=>x.u==u).length;
 $("#app").innerHTML=`<div class="card"><p>Every unit has MCQs and theory questions. Code Lab has ${C.length-1} practical-style problems from the 15 practicals.</p></div>`+S.map(s=>`<div class="card"><b>${s[0]}</b> · ${n(s[0])} MCQ · ${t(s[0])} theory<br><span class="mu">${s[1]}</span></div>`).join("")}
-tools();go("home");
+tools();go("home");intro();
 </script></body></html>

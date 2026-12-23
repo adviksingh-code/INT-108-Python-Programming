@@ -11,6 +11,7 @@ A single-page practice site for the LPU course **INT108 – Python Programming**
 - **Dashboard:** study streak, daily MCQ goal, exam countdown, accuracy by unit and exam history.
 - **Flashcards:** spaced-repetition review (Again / Good / Easy) of key definitions and differences.
 - **Daily 10:** a new 10-question challenge every day.
+- **Christmas theme 🎄:** a cinematic Santa-sleigh intro (aurora, village, fireworks) on opening, falling snow, twinkling lights, festive fonts and a countdown banner. It is on by default in December; toggle it with the 🎄 button in the sidebar.
 - **Tools:** light/dark theme, text size, progress backup and restore (JSON), saved code snippets in Code Lab.
 - **Materials:** unit-wise note PDFs, practice paper and syllabus, viewable in the page and downloadable.
 
